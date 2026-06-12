@@ -9,9 +9,10 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var usedWords = [String]() // Empty string that contains all the words already added.
-    @State private var rootWord = ""
-    @State private var newWord = ""
+    @State private var rootWord = "" // The word and letters within the word that the user needs to use.
+    @State private var newWord = "" // The word passed in by the user.
     
+    // Alert error handling
     @State private var errorTitle = ""
     @State private var errorMessage = ""
     @State private var showingError = false
@@ -130,6 +131,10 @@ struct ContentView: View {
         return misspelledRange.location == NSNotFound // If no misspelled part is found (NSNotFound) the function will return true (it's a real word) else it will return false.
     }
     
+    /// A helper method to show an error alert.
+    /// - Parameters:
+    ///   - title: Error title
+    ///   - message: Error message.
     private func wordError(title: String, message: String) {
         errorTitle = title
         errorMessage = message
