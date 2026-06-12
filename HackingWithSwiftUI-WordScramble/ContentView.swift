@@ -5,12 +5,23 @@
 //  Created by Michael Jones on 11/06/2026.
 //
 
+/*
+ Challenges
+ 
+ 1. Disallow answers that are shorter than three letters or are just our start word. - DONE!
+ 
+ 2. Add a toolbar button that calls startGame(), so users can restart with a new word whenever they want to. - DONE!
+ 
+ 3. Put a text view somewhere so you can track and show the player’s score for a given root word. How you calculate score is down to you, but something involving number of words and their letter count would be reasonable.
+*/
+
 import SwiftUI
 
 struct ContentView: View {
     @State private var usedWords = [String]() // Empty string that contains all the words already added.
     @State private var rootWord = "" // The word and letters within the word that the user needs to use.
     @State private var newWord = "" // The word passed in by the user.
+    @State private var playerScore = 0 // Tracks the player score.
     
     // Alert error handling
     @State private var errorTitle = ""
@@ -34,6 +45,14 @@ struct ContentView: View {
                     }
                 }
             }
+            .safeAreaInset(edge: .bottom) {
+                Text("Score: \(playerScore)")
+                    .frame(maxWidth: .infinity)
+                    .padding()
+                    .background(Color.blue)
+                    .foregroundStyle(.white)
+                    .font(.title)
+            }
             .navigationTitle(rootWord)
             .onSubmit(addNewWord)
             .onAppear(perform: startGame)
@@ -41,6 +60,9 @@ struct ContentView: View {
                 Button("Okay") { }
             } message: {
                 Text(errorMessage)
+            }
+            .toolbar {
+                Button("New Game", action: startGame)
             }
         }
     }
@@ -50,7 +72,15 @@ struct ContentView: View {
         // This constant takes the newWord entered, converts it to lowercase and removes any whitespaces.
         let answer = newWord.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
         
-        guard answer.count > 0 else { return }
+        guard answer.count > 3 else {
+            wordError(title: "Word too short", message: "Words need to be at least 4 letters")
+            return
+        }
+        
+        guard answer != rootWord else {
+            wordError(title: "Nice try...", message: "You can't use the starting word!")
+            return
+        }
         
         guard isOriginal(word: answer) else {
             wordError(title: "Word used already", message: "Be more original")
@@ -71,11 +101,18 @@ struct ContentView: View {
             usedWords.insert(answer, at: 0) // Insert the answer into the 'usedWords' array at position 0.
         }
         
+        playerScore += answer.count
+        
         newWord = ""
     }
     
     /// Selects a random starting word for the game. It loads a list of possibilities from a file in the app Bundle.
     private func startGame() {
+        
+        usedWords.removeAll()
+        newWord = ""
+        playerScore = 0
+        
         // Locates the file
         if let startWordsURL = Bundle.main.url(forResource: "start", withExtension: "txt") {
             // Loads the contents of the file.
