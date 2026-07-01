@@ -9,7 +9,7 @@ With this we have to make sure the word provided by the user is also valid.
 3. It must be a unique word (it hasn't been played before).
 4. It can't be the same as the random word provided.
 
-## What I learn't
+## What I Learned
 - Additional modifiers I haven't seen before (E.g., 'safeAreaInsert', 'onSubmit', 'onAppear').
 - To identify if the word provided by the user is real, the UITextChecker and NSRange APIs are required. UITextChecker to check the text for spelling errors and NSRange to cover the entire length of the word supplied. From there, we use the function 'rangeOfMisspelledWord' to check the word supplied.
 - Reading from the App Bundle. In this application we are loading and parsing the contents of txt file and pulling in a random word from that file. All of this is done by reading from the App Bundle using URL.
