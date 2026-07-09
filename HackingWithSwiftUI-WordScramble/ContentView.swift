@@ -18,6 +18,8 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var viewModel = ViewModel()
+    
     @State private var usedWords = [String]() // Empty string that contains all the words already added.
     @State private var rootWord = "" // The word and letters within the word that the user needs to use.
     @State private var newWord = "" // The word passed in by the user.
