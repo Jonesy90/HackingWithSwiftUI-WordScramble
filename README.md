@@ -23,3 +23,4 @@ With this we have to make sure the word provided by the user is also valid.
 ## Other challenges
 - Be cool to introduce some memory management so the playerScore is kept when the application closes (@AppStorage?).
 - Some sort of celebration animation is triggered when the player beats their top score.
+- ~Refactor projects so that it conforms to the MVVM design.~ 
